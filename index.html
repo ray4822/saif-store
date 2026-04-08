@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="styles.css">
+    <title>Saif Store - Tech & Accessoires</title>
+    <style>
+        /* Ajustement du Logo pour qu'il soit propre */
+        .logo img {
+            height: 60px; /* Taille idéale pour mobile et PC */
+            width: auto;
+            display: block;
+        }
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background: #ffffff; /* Fond noir comme le logo */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(88, 88, 88, 0.1);
+        }
+        .btn-call {
+            background: #27ae60;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="logo">
+            <img src="https://res.cloudinary.com/dec4vnmzg/image/upload/v1775577501/ihkbzwab3fgv8yc3dely.png" alt="Saif Store Logo">
+        </div>
+        <div id="yes">
+            <a href="tel:+21620941222" class="btn-call">📞 APPELER</a>
+        </div>
+    </nav>
+
+    <div class="slider-container">
+        <div class="slider" id="main-slider">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80" alt="Tech">
+                <div class="slide-text">Bienvenue chez Saif Store</div>
+            </div>
+        </div>
+        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="next" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+
+    <div class="search-filters">
+        <input type="text" id="searchInput" placeholder="Chercher un modèle ou service..." oninput="filterProducts()">
+        
+        <select id="categoryFilter" onchange="filterProducts()">
+            <option value="all">Tout le catalogue</option>
+            <optgroup label="📱 Téléphones">
+                <option value="Smartphone">Vente Smartphones</option>
+                <option value="Accessoire Telephone">Accessoires Téléphone</option>
+                <option value="Reparation Telephone">Réparation Téléphone 🔧</option>
+            </optgroup>
+            <optgroup label="💻 Ordinateurs">
+                <option value="Ordinateur">Vente Ordinateurs</option>
+                <option value="Accessoire Ordinateur">Accessoires Ordinateur</option>
+                <option value="Reparation Ordinateur">Réparation Ordinateur 🔧</option>
+            </optgroup>
+        </select>
+    </div>
+
+    <main id="product-list" class="products-grid"></main>
+
+    <div id="order-modal" class="modal">
+        <div class="modal-content detail-view"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-setup.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
